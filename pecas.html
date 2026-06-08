@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Peças</title>
+  <link rel="stylesheet" href="gerencia.css">
+</head>
+<body>
+
+<header class="topo">
+  <nav class="menu">
+    <a href="gerencia.html">Voltar ao painel</a>
+    <a href="mecanico.html">Mecânico</a>
+
+  </nav>
+</header>
+
+<main class="container">
+  <section class="card destaque">
+    <h1>Cadastro de peças</h1>
+    <p>Peças que chegaram na loja e precisam entrar no estoque.</p>
+  </section>
+
+  <section class="card">
+    <h2>Nova peça</h2>
+
+    <form method="POST" class="form">
+      <input type="text" id="input" name="nome" placeholder="Nome da peça" required>
+      <input type="text" id="input" name="marca" placeholder="Marca" required>
+      <input type="text" id="input" name="categoria" placeholder="Categoria" required>
+      <input type="number" id="input" name="quantidade" placeholder="Quantidade" required>
+      <input type="number" id="input" step="0.01" name="custo_unitario" placeholder="Custo unitário" required>
+      <input type="text" id="input" name="fornecedor" placeholder="Fornecedor" required>
+      <button type="submit" id="button">Salvar peça</button>
+    </form>
+  </section>
+
+   <h2>Peças cadastradas</h2>
+        <div id="display" class="card"></div>
+    </div>
+  
+   <script src="pec (1).js"></script>

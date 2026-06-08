@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu do Mecânico</title>
+  <link rel="stylesheet" href="mecanico.css">
+</head>
+<body>
+
+<header class="topo">
+  <nav class="menu">
+    <a href="index.html">Voltar ao site</a>
+    <a href="gerencia.html">Gerência</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="card destaque">
+    <h1>Menu do mecânico</h1>
+    <p>Cadastro dos carros que entram na oficina.</p>
+  </section>
+
+  <section class="card">
+    <h2>Cadastrar veículo</h2>
+
+    <form method="POST" class="form">
+      <input type="text" name="cliente" placeholder="Nome do cliente" required>
+      <input type="text" name="placa" placeholder="Placa" required>
+      <input type="text" name="modelo" placeholder="Modelo" required>
+      <textarea name="problema" placeholder="Problema do veículo" required></textarea>
+
+      <select name="status">
+        <option value="Aguardando">Aguardando</option>
+        <option value="Em manutenção">Em manutenção</option>
+        <option value="Finalizado">Finalizado</option>
+      </select>
+
+      <select name="prioridade">
+        <option value="Baixa">Baixa</option>
+        <option value="Normal" selected>Normal</option>
+        <option value="Alta">Alta</option>
+      </select>
+
+      <button type="submit">Cadastrar</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Veículos cadastrados</h2>
+
+    <script src="mec.js"></script>

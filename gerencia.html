@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel da Gerência</title>
+  <link rel="stylesheet" href="gerencia.css">
+</head>
+<body>
+
+<header class="topo">
+  <nav class="menu">
+    <a href="index.html">Site</a>
+    <a href="mecanico.html">Mecânico</a>
+    <a href="pecas.html">Cadastrar peças</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="card destaque">
+    <h1>Painel da Gerência</h1>
+    <p>Lucro, gastos, peças e controle geral da oficina.</p>
+  </section>
+
+  <!-- Card de Veículos -->
+  <section class="card">
+    <h2>Veículos cadastrados</h2>
+    <div id="display-veiculos-gerencia"></div>
+  </section>
+
+  <!-- Card de Peças -->
+  <section class="card">
+    <h2>Peças Cadastradas</h2>
+    <div id="display-pecas-gerencia"></div>
+  </section>
+
+</main>
+
+<script src="gere.js"></script>
+
+<script>
+  // ── Veículos ──────────────────────────────────────────────────────────────
+  function renderizarVeiculosGerencia() {
+    const display = document.getElementById('display-veiculos-gerencia');
+    const lista = JSON.parse(localStorage.getItem('veiculos') || '[]');
+
+    if (lista.length === 0) {
+      display.innerHTML = '<p style="color:#888;">Nenhum veículo cadastrado ainda.</p>';
+      return;
+    }
+
+    display.innerHTML = '';
+    lista.forEach(function(v) {
+      const emoji = v.prioridade === 'Alta' ? '🔴' : v.prioridade === 'Normal' ? '🟡' : '🟢';
+      const card = document.createElement('div');
+      card.style.cssText = 'border:1px solid #ccc; border-radius:8px; padding:12px; margin-bottom:10px;';
+      card.innerHTML = `
+        <strong>🚗 ${v.modelo}</strong> — Placa: ${v.placa}<br>
+        Cliente: ${v.cliente}<br>
+        Problema: ${v.problema}<br>
+        Status: ${v.status} | Prioridade: ${emoji} ${v.prioridade}
+      `;
+      display.appendChild(card);
+    });
+  }
+
+  // ── Peças ─────────────────────────────────────────────────────────────────
+  function renderizarPecasGerencia() {
+    const display = document.getElementById('display-pecas-gerencia');
+    const lista = JSON.parse(localStorage.getItem('pecas') || '[]');
+
+    if (lista.length === 0) {
+      display.innerHTML = '<p style="color:#888;">Nenhuma peça cadastrada ainda.</p>';
+      return;
+    }
+
+    display.innerHTML = '';
+    lista.forEach(function(p) {
+      const card = document.createElement('div');
+      card.style.cssText = 'border:1px solid #ccc; border-radius:8px; padding:12px; margin-bottom:10px;';
+      card.innerHTML = `
+        <strong>📦 ${p.nome}</strong> — ${p.marca}<br>
+        Categoria: ${p.categoria} | Qtd: ${p.qtd} | Custo: R$ ${p.custo}<br>
+        Fornecedor: ${p.fornec}
+      `;
+      display.appendChild(card);
+    });
+  }
+
+  // Roda ao abrir a página
+  renderizarVeiculosGerencia();
+  renderizarPecasGerencia();
+</script>
+
+</body>
+</html>
